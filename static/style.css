@@ -94,6 +94,11 @@ body.dark .titleText {
     align-items: flex-end;
     gap: 5px;
 }
+#topRightSummary {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
 #personalBest {
     background-color: #333;
     color: white;
@@ -298,6 +303,13 @@ body.dark .titleText {
     h1 {
         font-size: 1.5em;
     }
+    #gameTitle {
+        margin-top: 35px;
+    }
+    #gameTitle h1 {
+        margin-left: 0;
+        margin-right: 0;
+    }
     #controls button {
         font-size: 1.3em;
         padding: 4px 10px;
@@ -313,6 +325,15 @@ body.dark .titleText {
         margin: 4px;
         padding: 3px;
         font-size: 1em;
+    }
+}
+@media (max-width: 360px) {
+    #topLeftMenu {
+        gap: 2px;
+    }
+    #topLeftMenu .topMenuButton {
+        width: 36px;
+        height: 36px;
     }
 }
 @media (max-height: 500px) {
