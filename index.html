@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WordMatch</title>
     <link rel="icon" type="image/x-icon" href="static/img/favicon.png">
-    <link rel="stylesheet" href="static/style.css?v=13">
+    <link rel="stylesheet" href="static/style.css?v=17">
 </head>
 <body>
 
@@ -36,7 +36,10 @@
 
 <div id="topRight">
     <div id="topRightSummary">
-        <div id="personalBest"></div>
+        <div id="personalBest" role="img">
+            <img id="bestDragon" alt="">
+            <span id="bestLevel"></span>
+        </div>
         <img id="visitCounter" src="https://hits.sh/wm.app.helmrich.hu.svg?label=%F0%9F%8C%8D" alt="Visit counter">
     </div>
     <div id="status" class="hidden">
@@ -116,6 +119,14 @@
 <div id="game" class="hidden">
     <div class="card" id="card1"></div>
     <div class="card" id="card2"></div>
+</div>
+
+<div id="levelUp" class="hidden" role="status" aria-live="polite">
+    <div class="levelUpCard">
+        <div id="levelUpMessage"></div>
+        <img id="levelUpDragon" alt="">
+        <div class="levelUpStars" aria-hidden="true">✨ ⭐ ✨</div>
+    </div>
 </div>
 
 <!-- ================= SCRIPT ================= -->
@@ -225,7 +236,12 @@ const dom = {
     openingItems: document.getElementById("openingItems"),
     visitCounter: document.getElementById("visitCounter"),
     personalBest: document.getElementById("personalBest"),
+    bestDragon: document.getElementById("bestDragon"),
+    bestLevel: document.getElementById("bestLevel"),
     levelProgress: document.getElementById("levelProgress"),
+    levelUp: document.getElementById("levelUp"),
+    levelUpMessage: document.getElementById("levelUpMessage"),
+    levelUpDragon: document.getElementById("levelUpDragon"),
     card1: document.getElementById("card1"),
     card2: document.getElementById("card2"),
     level: document.getElementById("level"),
@@ -282,9 +298,15 @@ function applyLang() {
 function showPersonalBest() {
     const best = localStorage.getItem(`wordmatch.best.${lang}`) || "–";
     const label = i18n[lang].personalBest(best);
-    dom.personalBest.textContent = `🏆 ${best}`;
+    dom.bestDragon.src = dragonImage(best === "–" ? 1 : Number(best));
+    dom.bestLevel.textContent = best;
     dom.personalBest.title = label;
     dom.personalBest.setAttribute("aria-label", label);
+}
+
+function dragonImage(reachedLevel) {
+    const stage = Math.min(Math.max(reachedLevel, 1), 20);
+    return `static/img/dragons/dragon-${String(stage).padStart(2, "0")}.png`;
 }
 
 function updatePersonalBest(reachedLevel) {
@@ -307,6 +329,8 @@ let wordCount = 4;
 let roundTimer;
 let feedbackTimer;
 let roundActive = false;
+const nextDragon = new Image();
+nextDragon.onerror = () => console.error("Could not load dragon image:", nextDragon.src);
 
 /* ---------- LETTERS ---------- */
 const LETTER_SETS = {
@@ -491,6 +515,7 @@ function stopGame(){
 function finishGame(message){
     clearInterval(roundTimer);
     clearTimeout(feedbackTimer);
+    dom.levelUp.classList.add("hidden");
     roundActive=false;
     toggleItems(false);
     dom.message.textContent=message;
@@ -500,6 +525,7 @@ function finishGame(message){
 function resetGame(){
     clearInterval(roundTimer);
     clearTimeout(feedbackTimer);
+    dom.levelUp.classList.add("hidden");
     roundActive=false;
     const needed=wordCount*2-1;
     const picks=getUniqueWords(words,needed);
@@ -508,6 +534,8 @@ function resetGame(){
         dom.message.textContent=i18n[lang].notEnoughWords;
         return;
     }
+    const upcomingDragon=dragonImage(level+1);
+    if(nextDragon.getAttribute("src")!==upcomingDragon) nextDragon.src=upcomingDragon;
     dom.card1.innerHTML=dom.card2.innerHTML="";
     const common=picks[0];
     const others=picks.slice(1);
@@ -572,13 +600,21 @@ function pick(word,element,common){
     }
     feedbackTimer=setTimeout(()=>{
         if(correct){
-            if(--levelJump===0){
+            const leveledUp=--levelJump===0;
+            if(leveledUp){
                 level++; wordCount++; levelJump=MATCHES_PER_LEVEL;
                 updatePersonalBest(level);
             }
             dom.level.textContent = i18n[lang].level(level);
             dom.levelProgress.value=MATCHES_PER_LEVEL-levelJump;
-            resetGame();
+            if(leveledUp){
+                dom.levelUpDragon.src=dragonImage(level);
+                dom.levelUpMessage.textContent=i18n[lang].level(level);
+                dom.levelUp.classList.remove("hidden");
+                feedbackTimer=setTimeout(resetGame,1800);
+            }else{
+                resetGame();
+            }
         }else{
             loseLife();
         }
@@ -670,6 +706,7 @@ function resetSettings(){ location.href=location.pathname; }
 function goHome(){
     clearInterval(roundTimer);
     clearTimeout(feedbackTimer);
+    dom.levelUp.classList.add("hidden");
     roundActive=false;
     lives=5; level=1; wordCount=4; levelJump=MATCHES_PER_LEVEL;
     dom.card1.replaceChildren();

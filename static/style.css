@@ -107,8 +107,16 @@ body.dark #titleText2 {
     background-color: #333;
     color: white;
     border-radius: 15px;
-    padding: 5px 10px;
+    padding: 2px 8px 2px 4px;
     font-size: 0.8em;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+#bestDragon {
+    width: 40px;
+    height: 26px;
+    object-fit: contain;
 }
 #header {
     display: flex;
@@ -227,6 +235,47 @@ body.dark #titleText2 {
     max-width: 1200px;
     margin: 20px auto;
 }
+#levelUp {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 35, 55, 0.35);
+    pointer-events: none;
+}
+.levelUpCard {
+    width: min(250px, 75vw);
+    padding: 18px;
+    border-radius: 28px;
+    background: #e8f7ff;
+    color: #24577b;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: bold;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    animation: levelUpPop 1.8s ease-out both;
+}
+#levelUpDragon {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.levelUpStars {
+    letter-spacing: 0.25em;
+}
+@keyframes levelUpPop {
+    0% { transform: scale(0.45); opacity: 0; }
+    25% { transform: scale(1.08); opacity: 1; }
+    40%, 85% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .levelUpCard {
+        animation: none;
+    }
+}
 .card {
     width: 45%;
     padding: 10px;
@@ -332,8 +381,11 @@ body.dark #titleText2 {
         gap: 2px;
     }
     #topLeftMenu .topMenuButton {
+        width: 32px;
+        height: 32px;
+    }
+    #bestDragon {
         width: 36px;
-        height: 36px;
     }
 }
 @media (max-height: 500px) {

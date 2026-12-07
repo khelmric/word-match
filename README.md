@@ -121,7 +121,7 @@ WordMatch is a static web application requiring no backend or build process.
 
   If too few words are available for a level, change the settings or choose another set and start a new game.
 
-- **Progress and personal best:** The bar shows progress toward the next level. The trophy shows the highest level reached for the selected language or set, saved in the browser on this device.
+- **Progress and personal best:** The bar shows progress toward the next level. The dragon shows the highest level reached for the selected language or set, saved in the browser on this device. A celebration appears at each level-up; the level 20 dragon is reused for higher levels.
 
 ---
 
