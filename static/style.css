@@ -102,21 +102,51 @@ body.dark #titleText2 {
     display: flex;
     align-items: center;
     gap: 5px;
+    position: relative;
 }
 #personalBest {
     background-color: #333;
     color: white;
+    border: 0;
     border-radius: 15px;
     padding: 2px 8px 2px 4px;
+    font-family: inherit;
     font-size: 0.8em;
     display: flex;
     align-items: center;
     gap: 2px;
+    cursor: pointer;
 }
 #bestDragon {
     width: 40px;
     height: 26px;
     object-fit: contain;
+}
+#bestPreview {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 11;
+    box-sizing: border-box;
+    width: min(180px, calc(100vw - 20px));
+    padding: 12px;
+    border-radius: 20px;
+    background: #e8f7ff;
+    color: #24577b;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    animation: bestPreviewPop 0.25s ease-out;
+}
+#bestPreviewDragon {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+@keyframes bestPreviewPop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
 }
 #header {
     display: flex;
@@ -272,7 +302,8 @@ body.dark #titleText2 {
     100% { transform: scale(0.95); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .levelUpCard {
+    .levelUpCard,
+    #bestPreview {
         animation: none;
     }
 }

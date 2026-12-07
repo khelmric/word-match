@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WordMatch</title>
     <link rel="icon" type="image/x-icon" href="static/img/favicon.png">
-    <link rel="stylesheet" href="static/style.css?v=17">
+    <link rel="stylesheet" href="static/style.css?v=18">
 </head>
 <body>
 
@@ -36,11 +36,15 @@
 
 <div id="topRight">
     <div id="topRightSummary">
-        <div id="personalBest" role="img">
+        <button id="personalBest" type="button">
             <img id="bestDragon" class="hidden" alt="">
             <span id="bestLevel"></span>
-        </div>
+        </button>
         <img id="visitCounter" src="https://hits.sh/wm.app.helmrich.hu.svg?label=%F0%9F%8C%8D" alt="Visit counter">
+        <div id="bestPreview" class="hidden" role="status" aria-live="polite">
+            <div id="bestPreviewLabel"></div>
+            <img id="bestPreviewDragon" class="hidden" alt="">
+        </div>
     </div>
     <div id="status" class="hidden">
         <span id="lives"></span>
@@ -238,6 +242,9 @@ const dom = {
     personalBest: document.getElementById("personalBest"),
     bestDragon: document.getElementById("bestDragon"),
     bestLevel: document.getElementById("bestLevel"),
+    bestPreview: document.getElementById("bestPreview"),
+    bestPreviewLabel: document.getElementById("bestPreviewLabel"),
+    bestPreviewDragon: document.getElementById("bestPreviewDragon"),
     levelProgress: document.getElementById("levelProgress"),
     levelUp: document.getElementById("levelUp"),
     levelUpMessage: document.getElementById("levelUpMessage"),
@@ -299,11 +306,23 @@ function showPersonalBest() {
     const best = Number(localStorage.getItem(`wordmatch.best.${lang}`) || 0);
     const label = i18n[lang].personalBest(best);
     dom.bestDragon.classList.toggle("hidden", best === 0);
-    if (best > 0) dom.bestDragon.src = dragonImage(best);
+    dom.bestPreviewDragon.classList.toggle("hidden", best === 0);
+    if (best > 0) {
+        dom.bestDragon.src = dragonImage(best);
+        dom.bestPreviewDragon.src = dragonImage(best);
+    }
     dom.bestLevel.textContent = best;
+    dom.bestPreviewLabel.textContent = label;
     dom.personalBest.title = label;
     dom.personalBest.setAttribute("aria-label", label);
 }
+
+let bestPreviewTimer;
+dom.personalBest.onclick = () => {
+    clearTimeout(bestPreviewTimer);
+    dom.bestPreview.classList.remove("hidden");
+    bestPreviewTimer = setTimeout(() => dom.bestPreview.classList.add("hidden"), 2200);
+};
 
 function dragonImage(reachedLevel) {
     const stage = Math.min(Math.max(reachedLevel, 1), 20);

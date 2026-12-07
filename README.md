@@ -121,7 +121,7 @@ WordMatch is a static web application requiring no backend or build process.
 
   If too few words are available for a level, change the settings or choose another set and start a new game.
 
-- **Progress and personal best:** Games start at level 0. The bar shows progress toward the next level, and the first dragon appears at level 1. The badge shows the highest level reached for the selected language or set, saved in the browser on this device. A celebration appears at each level-up; the level 20 dragon is reused for higher levels.
+- **Progress and personal best:** Games start at level 0. The bar shows progress toward the next level, and the first dragon appears at level 1. The badge shows the highest level reached for the selected language or set, saved in the browser on this device; click it for a larger view. A celebration appears at each level-up; the level 20 dragon is reused for higher levels.
 
 ---
 
