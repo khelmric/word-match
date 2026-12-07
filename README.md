@@ -10,6 +10,8 @@ WordMatch is a multilingual, browser-based word matching game designed to challe
 
 The game is available on the following website: [https://wm.app.helmrich.hu/](https://wm.app.helmrich.hu/)
 
+[![❤️ Donate](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F%20Donate-a82f50?style=for-the-badge)](https://revolut.me/helmrichk)
+
 ## Architecture
 
 WordMatch is implemented as a static web application, primarily using HTML, CSS, and JavaScript. The core logic and UI are contained within a single HTML file (`index.html`), complemented by styling in `static/style.css` and language/word data in text files under `static/txt/`.
@@ -109,6 +111,8 @@ WordMatch is a static web application requiring no backend or build process.
   Click the clipboard icon 📋 to copy the current game URL to the clipboard for sharing.
 
 - **Appearance:** Use the moon/sun button in the top-left menu to switch between light and dark mode. The choice is saved in the browser.
+
+- **Support:** Use the donation button in Settings to open the Revolut payment page.
 
 - **Game Play:**  
   Select the word shared by both cards before the timer runs out. A brief highlight shows whether the choice was correct. Progress through levels as you succeed; after the game ends, use **Play again** to restart.

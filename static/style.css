@@ -321,6 +321,10 @@ body.dark .titleText {
     padding: 20px;
     border: 1px solid #ccc;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
 }
 .popup.active {
     display: block;
@@ -331,6 +335,20 @@ body.dark .titleText {
 }
 .popup-body {
     margin-bottom: 20px;
+}
+#donateLink {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 16px;
+    border-radius: 15px;
+    background-color: #a82f50;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+#donateLink:hover,
+#donateLink:focus-visible {
+    background-color: #87233e;
 }
 /*.dropbtn {
     background-color: #4CAF50;

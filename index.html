@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WordMatch</title>
     <link rel="icon" type="image/x-icon" href="static/img/favicon.png">
-    <link rel="stylesheet" href="static/style.css?v=6">
+    <link rel="stylesheet" href="static/style.css?v=7">
 </head>
 <body>
 
@@ -62,7 +62,6 @@
 <div id="settingsPopup" class="popup">
     <div style="float:right">
         <a class="topMenuButton" title="Reset" onclick="resetSettings()">↺</a>
-        <a class="topMenuButton" id="buyMeACoffee" href="https://buymeacoffee.com/khelmric">☕</a>
     </div>
 
     <div id="settingsTitle" class="popup-header"></div>
@@ -95,6 +94,7 @@
             <br><br>
             <button id="btnOk" class="bigButton" type="button" onclick="submitSettings()"></button>
         </form>
+        <a id="donateLink" href="https://revolut.me/helmrichk"></a>
     </div>
 </div>
 
@@ -135,6 +135,7 @@ const BASE_SYMBOLS = {
     start: "Start",
     playAgain: "Play again",
     stop: "Stop",
+    donate: "❤️ Donate",
     darkMode: "Dark mode",
     notEnoughWords: "No more words available for this level. Please choose another set.",
     loadError: "Could not load the word list. Please reload the page.",
@@ -148,7 +149,7 @@ const i18n = {
     hu: {
         subtitle: "TALÁLD MEG A PÁROKAT",
         settings: "Beállítások",
-        buyMeACoffee: "Hívj meg egy kávéra, ha tetszik ☕",
+        donate: "❤️ Támogatás",
         syllables: "Max szótag:",
         include: "Szükséges betűk:",
         exclude: "Kizárandó betűk:",
@@ -169,7 +170,7 @@ const i18n = {
     en: {
         subtitle: "FIND THE PAIRS",
         settings: "Settings",
-        buyMeACoffee: "Buy me a coffee if you like it ☕",
+        donate: "❤️ Donate",
         syllables: "Max syllables:",
         include: "Required letters:",
         exclude: "Excluded letters:",
@@ -190,7 +191,7 @@ const i18n = {
     de: {
         subtitle: "FINDE DIE PAARE",
         settings: "Einstellungen",
-        buyMeACoffee: "Gefällt dir das? Unterstütze mich mit einem Kaffee ☕",
+        donate: "❤️ Spenden",
         syllables: "Max. Silben:",
         include: "Erforderliche Buchstaben:",
         exclude: "Ausgeschlossene Buchstaben:",
@@ -232,7 +233,7 @@ const dom = {
     syllables: document.getElementById("syllables"),
     counter: document.getElementById("counter"),
     settingsPopup: document.getElementById("settingsPopup"),
-    buyMeACoffee: document.getElementById("settingsPopup")
+    donateLink: document.getElementById("donateLink")
 };
 
 /* ---------- LANGUAGE INIT ---------- */
@@ -269,7 +270,7 @@ function applyLang() {
     stopButton.textContent = t.stop;
     level.textContent = t.level(1);
     currentFlag.src = `static/img/flag${lang}.png`;
-    buyMeACoffee.title = t.buyMeACoffee;
+    dom.donateLink.textContent = t.donate;
     themeToggle.title = t.darkMode;
     themeToggle.setAttribute("aria-label", t.darkMode);
     dom.levelProgress.setAttribute("aria-label", t.levelProgress);
