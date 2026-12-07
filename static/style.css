@@ -7,6 +7,28 @@ body {
     margin: 0;
     padding: 0;
 }
+body.dark {
+    background-color: #192b3a;
+    color: #f3f6fa;
+    color-scheme: dark;
+}
+body.dark #countdown {
+    color: #f3f6fa;
+}
+body.dark .popup,
+body.dark .lang-dropdown-content {
+    background-color: #26394a;
+    color: #f3f6fa;
+}
+body.dark .lang-dropdown-content a {
+    color: #f3f6fa;
+}
+body.dark .lang-dropdown-content a:hover {
+    background-color: #40586c;
+}
+body.dark .topMenuButton {
+    background-color: #40586c;
+}
 h1 {
     margin: 20px 10px;
     font-size: 2.5em;
@@ -24,6 +46,10 @@ h1 {
     -2px  2px 0 #9ed0f5,
      2px  2px 0 #9ed0f5,
      0  4px 6px rgba(0,0,0,0.15);
+}
+body.dark .titleText {
+    color: #e8f4ff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 #titleText1 {
     display: inline-block;
@@ -209,7 +235,7 @@ h1 {
     position: fixed;
     top: 10px;
     left: 10px;
-    width: 60%;
+    width: 75%;
     padding-bottom: 20px;
 }
 .topMenuButton {
@@ -223,6 +249,10 @@ h1 {
     padding: 4px 6px 4px 6px;
     margin: 1px 1px 6px 1px;
     cursor: pointer;
+}
+#themeToggle {
+    border: 0;
+    font-family: inherit;
 }
 @media (max-width: 768px) {
     h1 {

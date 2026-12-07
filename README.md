@@ -108,6 +108,8 @@ WordMatch is a static web application requiring no backend or build process.
 - **Sharing:**  
   Click the clipboard icon 📋 to copy the current game URL to the clipboard for sharing.
 
+- **Appearance:** Use the moon/sun button in the top-left menu to switch between light and dark mode. The choice is saved in the browser.
+
 - **Game Play:**  
   Match pairs of words/cards displayed on the screen before the timer runs out. Progress through levels as you succeed.
 
@@ -142,7 +144,7 @@ Settings include:
 - Word lists are assumed to be UTF-8 encoded plain text files with one word per line.
 - The game runs entirely client-side; the visit counter uses an external service.
 - The settings UI and language menu rely on JavaScript event handling; disabling JS will break functionality.
-- The game does not currently support persistence; refreshing the page resets the game.
+- Refreshing the page resets the game; language and appearance preferences are saved in the browser.
 
 ---
 
