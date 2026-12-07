@@ -689,8 +689,24 @@ function submitSettings(){
     location.href = `${location.pathname}?${p}`;
 }
 function resetSettings(){ location.href=location.pathname; }
-function goHome(){ 
-    window.location.replace(`${location.pathname}?lang=${lang}`);
+function goHome(){
+    clearInterval(roundTimer);
+    clearTimeout(feedbackTimer);
+    roundActive=false;
+    lives=5; level=1; wordCount=4; levelJump=MATCHES_PER_LEVEL;
+    dom.card1.replaceChildren();
+    dom.card2.replaceChildren();
+    dom.lives.textContent=getLives(lives);
+    dom.level.textContent=i18n[lang].level(level);
+    dom.levelProgress.value=0;
+    dom.countdown.textContent="0";
+    dom.settingsPopup.classList.remove("active");
+    dom.langBtn.classList.remove("open");
+    resetSettingsUI();
+    toggleItems(false);
+    dom.start.textContent=i18n[lang].start;
+    if(!dom.start.disabled) dom.message.textContent="";
+    history.replaceState(null, "", `${location.pathname}?lang=${encodeURIComponent(lang)}`);
 }
 
 /* ---------- CLICK ON A FLAG ---------- */
@@ -712,7 +728,7 @@ document.querySelectorAll(".lang-dropdown-content a").forEach(a => {
         toggleSettings();
         buildSettingsUI();
         resetSettingsUI();
-        goHome();
+        window.location.replace(`${location.pathname}?lang=${lang}`);
     };
 });
 

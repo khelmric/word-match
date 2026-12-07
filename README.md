@@ -92,6 +92,8 @@ WordMatch is a static web application requiring no backend or build process.
 - **Stopping the Game:**  
   Click the red **Stop** button to end the current game session.
 
+- **Home:** The home button resets the game and settings without reloading the page or requesting the visit counter again.
+
 - **Settings:**  
   Click the 🛠 (Settings) icon in the top-left menu to open the settings popup. Configure:
   - Maximum syllables per word (1 to 5+).
