@@ -295,28 +295,6 @@ function updatePersonalBest(reachedLevel) {
     }
 }
 
-/* ---------- LANGUAGE SWITCH ---------- */
-document.querySelectorAll(".lang-dropdown-content a").forEach(a => {
-    a.onclick = async () => {
-        lang = a.dataset.lang;
-
-        // save preference
-        localStorage.setItem("lang", lang);
-
-        // update URL without reloading
-        const params = new URLSearchParams(location.search);
-        params.set("lang", lang);
-        history.replaceState(null, "", `${location.pathname}?${params}`);
-
-        await loadFile(lang);
-        applyLang();
-
-        toggleSettings();
-        buildSettingsUI();
-        resetSettingsUI();
-    };
-});
-
 /* ---------- GAME STATE ---------- */
 let words = [];
 let includedChars = [];
@@ -719,16 +697,11 @@ langBtn.querySelector(".topMenuButton").onclick = (e) => {
 
 document.querySelectorAll(".lang-dropdown-content a").forEach(a => {
     a.onclick = () => {
-        lang = a.dataset.lang;
-        localStorage.setItem("lang", lang);
-
+        const selectedLang = a.dataset.lang;
+        localStorage.setItem("lang", selectedLang);
         langBtn.classList.remove("open");
-
-        applyLang();
-        toggleSettings();
-        buildSettingsUI();
-        resetSettingsUI();
-        window.location.replace(`${location.pathname}?lang=${lang}`);
+        dom.start.disabled = true;
+        window.location.replace(`${location.pathname}?lang=${encodeURIComponent(selectedLang)}`);
     };
 });
 
@@ -749,34 +722,6 @@ function resetSettingsUI() {
     // uncheck all exclude checkboxes
     document.querySelectorAll("#excludeCharsContainer input[type=checkbox]")
         .forEach(cb => cb.checked = false);
-}
-
-function buildSettingsUI() {
-    // ---------- INCLUDE DROPDOWNS ----------
-    document.querySelectorAll(".include-char-dropdown").forEach(dd => {
-        dd.innerHTML = "";
-        dd.appendChild(new Option("", ""));
-        LETTER_SETS[lang].forEach(l =>
-            dd.appendChild(new Option(l.letter, l.letter))
-        );
-    });
-
-    // ---------- EXCLUDE CHECKBOXES ----------
-    const excludeContainer = document.getElementById("excludeCharsContainer");
-    excludeContainer.innerHTML = "";
-
-    LETTER_SETS[lang].forEach(l => {
-        const label = document.createElement("label");
-        label.className = "nowrap";
-
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.id = `exclude_${l.id}`;
-        cb.name = cb.id;
-
-        label.append(cb, l.letter);
-        excludeContainer.appendChild(label);
-    });
 }
 
 /* ---------- TOGGLE SETTINGS ---------- */
