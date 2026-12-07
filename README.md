@@ -111,7 +111,11 @@ WordMatch is a static web application requiring no backend or build process.
 - **Appearance:** Use the moon/sun button in the top-left menu to switch between light and dark mode. The choice is saved in the browser.
 
 - **Game Play:**  
-  Match pairs of words/cards displayed on the screen before the timer runs out. Progress through levels as you succeed.
+  Select the word shared by both cards before the timer runs out. A brief highlight shows whether the choice was correct. Progress through levels as you succeed; after the game ends, use **Play again** to restart.
+
+  If too few words are available for a level, change the settings or choose another set and start a new game.
+
+- **Progress and personal best:** The bar shows progress toward the next level. The trophy shows the highest level reached for the selected language or set, saved in the browser on this device.
 
 ---
 

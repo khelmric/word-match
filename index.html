@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WordMatch</title>
     <link rel="icon" type="image/x-icon" href="static/img/favicon.png">
-    <link rel="stylesheet" href="static/style.css?v=3">
+    <link rel="stylesheet" href="static/style.css?v=6">
 </head>
 <body>
 
@@ -34,9 +34,20 @@
     <button id="themeToggle" class="topMenuButton" type="button" aria-pressed="false">🌙</button>
 </div>
 
+<div id="topRight">
+    <img id="visitCounter" src="https://hits.sh/wm.app.helmrich.hu.svg?label=%F0%9F%8C%8D" alt="Visit counter">
+    <div id="personalBest"></div>
+    <div id="status" class="hidden">
+        <span id="lives"></span>
+        <div id="levelStatus">
+            <span id="level"></span>
+            <progress id="levelProgress" max="5" value="0"></progress>
+        </div>
+    </div>
+</div>
+
 <!-- ================= TITLE ================= -->
 <div id="gameTitle">
-    <img id="visitCounter" src="https://hits.sh/wm.app.helmrich.hu.svg?label=%F0%9F%8C%8D" alt="Visit counter">
     <h1>
         <div id="titleText1" title="v1.2">Word</div>
         <div id="titleText2" title="v1.2">matcH</div>
@@ -90,13 +101,10 @@
 <!-- ================= GAME HEADER ================= -->
 <div id="header">
     <div id="countdown" class="hidden">0</div>
-    <div id="status" class="hidden">
-        <span id="lives"></span>
-        <span id="level"></span>
-    </div>
 </div>
 
 <!-- ================= CONTROLS ================= -->
+<div id="message" role="status" aria-live="polite"></div>
 <div id="controls">
     <button id="startButton"></button>
     <button id="stopButton" class="hidden"></button>
@@ -107,8 +115,6 @@
     <div class="card" id="card1"></div>
     <div class="card" id="card2"></div>
 </div>
-
-<div id="message"></div>
 
 <!-- ================= SCRIPT ================= -->
 <script>
@@ -127,8 +133,13 @@ const BASE_SYMBOLS = {
     timer: "",
     ok: "OK",
     start: "Start",
+    playAgain: "Play again",
     stop: "Stop",
     darkMode: "Dark mode",
+    notEnoughWords: "No more words available for this level. Please choose another set.",
+    loadError: "Could not load the word list. Please reload the page.",
+    personalBest: n => `Personal best: ${n}`,
+    levelProgress: "Progress to the next level",
     level: n => `Level ${n}`,
     stopped: lvl => `🛑 Game stopped. Reached level: ${lvl}`,
     gameover: lvl => `🏆 Game over. Reached level: ${lvl}`
@@ -144,8 +155,13 @@ const i18n = {
         timer: "Visszaszámláló:",
         ok: "OK",
         start: "Start",
+        playAgain: "Új játék",
         stop: "Stop",
         darkMode: "Sötét mód",
+        notEnoughWords: "Nincs elég megfelelő szó ehhez a szinthez. Kérjük, módosítsd a beállításokat.",
+        loadError: "A szólista nem tölthető be. Kérjük, töltsd újra az oldalt.",
+        personalBest: n => `Személyes rekord: ${n}`,
+        levelProgress: "Haladás a következő szinthez",
         level: n => `${n}. szint`,
         stopped: lvl => `🛑 Játék megállítva. Elért szint: ${lvl}`,
         gameover: lvl => `🏆 Játék vége. Elért szint: ${lvl}`
@@ -160,8 +176,13 @@ const i18n = {
         timer: "Countdown:",
         ok: "OK",
         start: "Start",
+        playAgain: "Play again",
         stop: "Stop",
         darkMode: "Dark mode",
+        notEnoughWords: "Not enough matching words for this level. Please change the settings.",
+        loadError: "Could not load the word list. Please reload the page.",
+        personalBest: n => `Personal best: ${n}`,
+        levelProgress: "Progress to the next level",
         level: n => `Level ${n}`,
         stopped: lvl => `🛑 Game stopped. Reached level: ${lvl}`,
         gameover: lvl => `🏆 Game over. Reached level: ${lvl}`
@@ -176,8 +197,13 @@ const i18n = {
         timer: "Countdown:",
         ok: "OK",
         start: "Start",
+        playAgain: "Nochmal spielen",
         stop: "Stop",
         darkMode: "Dunkelmodus",
+        notEnoughWords: "Nicht genug passende Wörter für dieses Level. Bitte ändere die Einstellungen.",
+        loadError: "Die Wortliste konnte nicht geladen werden. Bitte lade die Seite neu.",
+        personalBest: n => `Persönlicher Rekord: ${n}`,
+        levelProgress: "Fortschritt zum nächsten Level",
         level: n => `Level ${n}`,
         stopped: lvl => `🛑 Spiel gestoppt. Erreichtes Level: ${lvl}`,
         gameover: lvl => `🏆 Spiel vorbei. Erreichtes Level: ${lvl}`
@@ -194,6 +220,9 @@ const dom = {
     langBtn: document.getElementById("langBtn"),
     shareUrlBtn: document.getElementById("shareUrlBtn"),
     openingItems: document.getElementById("openingItems"),
+    visitCounter: document.getElementById("visitCounter"),
+    personalBest: document.getElementById("personalBest"),
+    levelProgress: document.getElementById("levelProgress"),
     card1: document.getElementById("card1"),
     card2: document.getElementById("card2"),
     level: document.getElementById("level"),
@@ -243,6 +272,24 @@ function applyLang() {
     buyMeACoffee.title = t.buyMeACoffee;
     themeToggle.title = t.darkMode;
     themeToggle.setAttribute("aria-label", t.darkMode);
+    dom.levelProgress.setAttribute("aria-label", t.levelProgress);
+    showPersonalBest();
+}
+
+function showPersonalBest() {
+    const best = localStorage.getItem(`wordmatch.best.${lang}`) || "–";
+    const label = i18n[lang].personalBest(best);
+    dom.personalBest.textContent = `🏆 ${best}`;
+    dom.personalBest.title = label;
+    dom.personalBest.setAttribute("aria-label", label);
+}
+
+function updatePersonalBest(reachedLevel) {
+    const key = `wordmatch.best.${lang}`;
+    if (reachedLevel > Number(localStorage.getItem(key) || 0)) {
+        localStorage.setItem(key, reachedLevel);
+        showPersonalBest();
+    }
 }
 
 /* ---------- LANGUAGE SWITCH ---------- */
@@ -273,9 +320,12 @@ let includedChars = [];
 let excludedChars = [];
 let lives = 5;
 let level = 1;
-let levelJump = 5;
+const MATCHES_PER_LEVEL = 5;
+let levelJump = MATCHES_PER_LEVEL;
 let wordCount = 4;
 let roundTimer;
+let feedbackTimer;
+let roundActive = false;
 
 /* ---------- LETTERS ---------- */
 const LETTER_SETS = {
@@ -412,22 +462,29 @@ function rebuildCharFilters() {
 /* ---------- FILE LOAD ---------- */
 async function loadFile(lang){
     const res = await fetch(`static/txt/list-${lang}.txt`);
+    if (!res.ok) throw new Error(`Failed to load word list: ${res.status}`);
     const txt = await res.text();
     words = txt.split("\n").map(w=>w.trim()).filter(Boolean);
 }
 
 applyLang();
 applySettingsFromUrl();
-loadFile(lang);
+dom.start.disabled = true;
+loadFile(lang).then(() => {
+    dom.start.disabled = false;
+}).catch(error => {
+    console.error(error);
+    dom.message.textContent = i18n[lang].loadError;
+});
 
 /* ---------- GAME LOGIC ---------- */
 function toggleItems(hide){
     if (hide === true ) {
-        ["start","gameTitle","openingItems","openSettingsBtn","langBtn","shareUrlBtn"].forEach(k=>dom[k].classList.add("hidden"));
+        ["start","gameTitle","openingItems","openSettingsBtn","langBtn","shareUrlBtn","visitCounter"].forEach(k=>dom[k].classList.add("hidden"));
         ["stop"].forEach(k=>dom[k].classList.remove("hidden"));
         ["status","countdown","game"].forEach(id=>document.getElementById(id).classList.remove("hidden"));
     } else {
-        ["start","gameTitle","openingItems","openSettingsBtn","langBtn","shareUrlBtn"].forEach(k=>dom[k].classList.remove("hidden"));
+        ["start","gameTitle","openingItems","openSettingsBtn","langBtn","shareUrlBtn","visitCounter"].forEach(k=>dom[k].classList.remove("hidden"));
         ["stop"].forEach(k=>dom[k].classList.add("hidden"));
         ["status","countdown","game"].forEach(id=>document.getElementById(id).classList.add("hidden"));
         toggleSettings();
@@ -435,50 +492,73 @@ function toggleItems(hide){
 }
 
 function startGame(){
-    lives=5; level=1; wordCount=4; levelJump=5;
+    lives=5; level=1; wordCount=4; levelJump=MATCHES_PER_LEVEL;
+    dom.message.textContent="";
+    dom.start.textContent=i18n[lang].start;
     dom.lives.textContent=getLives(lives);
     dom.level.textContent=i18n[lang].level(level);
+    dom.levelProgress.max=MATCHES_PER_LEVEL;
+    dom.levelProgress.value=0;
     toggleItems(true); resetGame();
+    if(roundActive) updatePersonalBest(level);
 }
 
 function stopGame(){
+    finishGame(i18n[lang].stopped(level));
+}
+
+function finishGame(message){
     clearInterval(roundTimer);
+    clearTimeout(feedbackTimer);
+    roundActive=false;
     toggleItems(false);
-    alert(i18n[lang].stopped(level));
+    dom.message.textContent=message;
+    dom.start.textContent=i18n[lang].playAgain;
 }
 
 function resetGame(){
     clearInterval(roundTimer);
+    clearTimeout(feedbackTimer);
+    roundActive=false;
+    const needed=wordCount*2-1;
+    const picks=getUniqueWords(words,needed);
+    if(picks.length < needed){
+        toggleItems(false);
+        dom.message.textContent=i18n[lang].notEnoughWords;
+        return;
+    }
     dom.card1.innerHTML=dom.card2.innerHTML="";
-    const picks=getUniqueWords(words,wordCount*2-1);
-    if(!picks) return;
     const common=picks[0];
     const others=picks.slice(1);
-    render(dom.card1,shuffle([...others.slice(0,wordCount-1),common]));
-    render(dom.card2,shuffle([...others.slice(wordCount-1),common]));
-    startTimer(common);
+    render(dom.card1,shuffle([...others.slice(0,wordCount-1),common]),common);
+    render(dom.card2,shuffle([...others.slice(wordCount-1),common]),common);
+    roundActive=true;
+    startTimer();
 }
 
-function startTimer(common){
+function startTimer(){
     let t=Number(dom.counter.value);
     dom.countdown.textContent=t;
     roundTimer=setInterval(()=>{
         dom.countdown.textContent=--t;
-        if(t<=0){ clearInterval(roundTimer); fail(); }
-    },1000);
-
-    function fail(){
-        if(--lives<=0){
-            toggleItems(false);
-            alert(i18n[lang].gameover(level));
-        }else{
-            dom.lives.textContent=getLives(lives);
-            resetGame();
+        if(t<=0){
+            clearInterval(roundTimer);
+            roundActive=false;
+            loseLife();
         }
+    },1000);
+}
+
+function loseLife(){
+    if(--lives<=0){
+        finishGame(i18n[lang].gameover(level));
+    }else{
+        dom.lives.textContent=getLives(lives);
+        resetGame();
     }
 }
 
-function render(card,arr){
+function render(card,arr,common){
     arr.forEach(w=>{
         const d=document.createElement("div");
         d.textContent=w;
@@ -492,26 +572,36 @@ function render(card,arr){
             d.style.fontSize = `${Math.floor(Math.random() * 20) + 14}px`;
             d.style.fontFamily = getRandomFont();
         }
-        d.onclick=()=>pick(w);
+        d.onclick=()=>pick(w,d,common);
         card.appendChild(d);
     });
 }
 
-function pick(word){
+function pick(word,element,common){
+    if(!roundActive) return;
+    roundActive=false;
     clearInterval(roundTimer);
-    if(dom.card1.textContent.includes(word)&&dom.card2.textContent.includes(word)){
-        if(--levelJump===0){ level++; wordCount++; levelJump=5; }
-        dom.level.textContent = i18n[lang].level(level);
-        resetGame();
+    const correct=word===common;
+    if(correct){
+        document.querySelectorAll("#game .word").forEach(item => {
+            if(item.textContent===common) item.classList.add("correct");
+        });
     }else{
-        if(--lives<=0){
-            toggleItems(false);
-            alert(i18n[lang].gameover(level));
-        }else{
-            dom.lives.textContent=getLives(lives);
-            resetGame();
-        }
+        element.classList.add("incorrect");
     }
+    feedbackTimer=setTimeout(()=>{
+        if(correct){
+            if(--levelJump===0){
+                level++; wordCount++; levelJump=MATCHES_PER_LEVEL;
+                updatePersonalBest(level);
+            }
+            dom.level.textContent = i18n[lang].level(level);
+            dom.levelProgress.value=MATCHES_PER_LEVEL-levelJump;
+            resetGame();
+        }else{
+            loseLife();
+        }
+    },650);
 }
 
 /* ---------- HELPERS ---------- */
@@ -524,7 +614,7 @@ function getUniqueWords(arr, c) {
     const max = Number(dom.syllables.value);
 
     return shuffle(
-        arr.filter(w => {
+        [...new Set(arr)].filter(w => {
             // syllables
             if (countSyllables(w) > max) return false;
 
@@ -615,7 +705,6 @@ document.querySelectorAll(".lang-dropdown-content a").forEach(a => {
 
         langBtn.classList.remove("open");
 
-        loadFile(lang);
         applyLang();
         toggleSettings();
         buildSettingsUI();
