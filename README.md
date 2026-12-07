@@ -14,6 +14,8 @@ The game is available on the following website: [https://wm.app.helmrich.hu/](ht
 
 WordMatch is implemented as a static web application, primarily using HTML, CSS, and JavaScript. The core logic and UI are contained within a single HTML file (`index.html`), complemented by styling in `static/style.css` and language/word data in text files under `static/txt/`.
 
+The opening screen displays a visit counter provided by [Hits](https://hits.sh/). It counts image requests, not unique visitors, and local previews use the same counter as the live site. Visitors' browsers request the counter image from the external service.
+
 ### Key Components
 
 - **User Interface (UI):**  
@@ -138,7 +140,7 @@ Settings include:
 
 - The game assumes a modern web browser with support for ES6 JavaScript and Clipboard API.
 - Word lists are assumed to be UTF-8 encoded plain text files with one word per line.
-- The game runs entirely client-side; no server or database is involved.
+- The game runs entirely client-side; the visit counter uses an external service.
 - The settings UI and language menu rely on JavaScript event handling; disabling JS will break functionality.
 - The game does not currently support persistence; refreshing the page resets the game.
 
