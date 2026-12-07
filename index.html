@@ -37,7 +37,7 @@
 <div id="topRight">
     <div id="topRightSummary">
         <div id="personalBest" role="img">
-            <img id="bestDragon" alt="">
+            <img id="bestDragon" class="hidden" alt="">
             <span id="bestLevel"></span>
         </div>
         <img id="visitCounter" src="https://hits.sh/wm.app.helmrich.hu.svg?label=%F0%9F%8C%8D" alt="Visit counter">
@@ -286,7 +286,7 @@ function applyLang() {
     btnOk.textContent = t.ok;
     startButton.textContent = t.start;
     stopButton.textContent = t.stop;
-    level.textContent = t.level(1);
+    dom.level.textContent = t.level(level);
     currentFlag.src = `static/img/flag${lang}.png`;
     dom.donateLink.textContent = t.donate;
     themeToggle.title = t.darkMode;
@@ -296,9 +296,10 @@ function applyLang() {
 }
 
 function showPersonalBest() {
-    const best = localStorage.getItem(`wordmatch.best.${lang}`) || "–";
+    const best = Number(localStorage.getItem(`wordmatch.best.${lang}`) || 0);
     const label = i18n[lang].personalBest(best);
-    dom.bestDragon.src = dragonImage(best === "–" ? 1 : Number(best));
+    dom.bestDragon.classList.toggle("hidden", best === 0);
+    if (best > 0) dom.bestDragon.src = dragonImage(best);
     dom.bestLevel.textContent = best;
     dom.personalBest.title = label;
     dom.personalBest.setAttribute("aria-label", label);
@@ -322,7 +323,7 @@ let words = [];
 let includedChars = [];
 let excludedChars = [];
 let lives = 5;
-let level = 1;
+let level = 0;
 const MATCHES_PER_LEVEL = 5;
 let levelJump = MATCHES_PER_LEVEL;
 let wordCount = 4;
@@ -497,7 +498,7 @@ function toggleItems(hide){
 }
 
 function startGame(){
-    lives=5; level=1; wordCount=4; levelJump=MATCHES_PER_LEVEL;
+    lives=5; level=0; wordCount=4; levelJump=MATCHES_PER_LEVEL;
     dom.message.textContent="";
     dom.start.textContent=i18n[lang].start;
     dom.lives.textContent=getLives(lives);
@@ -505,7 +506,6 @@ function startGame(){
     dom.levelProgress.max=MATCHES_PER_LEVEL;
     dom.levelProgress.value=0;
     toggleItems(true); resetGame();
-    if(roundActive) updatePersonalBest(level);
 }
 
 function stopGame(){
@@ -708,7 +708,7 @@ function goHome(){
     clearTimeout(feedbackTimer);
     dom.levelUp.classList.add("hidden");
     roundActive=false;
-    lives=5; level=1; wordCount=4; levelJump=MATCHES_PER_LEVEL;
+    lives=5; level=0; wordCount=4; levelJump=MATCHES_PER_LEVEL;
     dom.card1.replaceChildren();
     dom.card2.replaceChildren();
     dom.lives.textContent=getLives(lives);
