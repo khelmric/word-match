@@ -342,8 +342,46 @@ function applyLang() {
     showPersonalBest();
 }
 
+const PERSONAL_BEST_DURATION = 24 * 60 * 60 * 1000;
+let personalBestTimer;
+
+function readPersonalBest(language) {
+    const key = `wordmatch.best.${language}`;
+    const stored = localStorage.getItem(key);
+    if (stored === null) return null;
+
+    let record;
+    try {
+        record = JSON.parse(stored);
+    } catch (error) {
+        console.error("Invalid personal best:", key, error);
+        localStorage.removeItem(key);
+        return null;
+    }
+
+    if (typeof record === "number") {
+        localStorage.removeItem(key);
+        return null;
+    }
+    if (!record || !Number.isSafeInteger(record.level) || record.level < 1 ||
+        !Number.isFinite(record.expiresAt)) {
+        console.error("Invalid personal best:", key);
+        localStorage.removeItem(key);
+        return null;
+    }
+    if (record.expiresAt <= Date.now()) {
+        localStorage.removeItem(key);
+        return null;
+    }
+    return record;
+}
+
+Object.keys(i18n).forEach(readPersonalBest);
+
 function showPersonalBest() {
-    const best = Number(localStorage.getItem(`wordmatch.best.${lang}`) || 0);
+    clearTimeout(personalBestTimer);
+    const record = readPersonalBest(lang);
+    const best = record ? record.level : 0;
     const label = i18n[lang].personalBest(best);
     dom.bestDragon.classList.toggle("hidden", best === 0);
     dom.bestPreviewDragon.classList.toggle("hidden", best === 0);
@@ -355,10 +393,15 @@ function showPersonalBest() {
     dom.bestPreviewLabel.textContent = label;
     dom.personalBest.title = label;
     dom.personalBest.setAttribute("aria-label", label);
+    if (record) {
+        const remaining = Math.min(record.expiresAt - Date.now(), PERSONAL_BEST_DURATION);
+        personalBestTimer = setTimeout(showPersonalBest, Math.max(remaining, 1));
+    }
 }
 
 let bestPreviewTimer;
 dom.personalBest.onclick = () => {
+    showPersonalBest();
     clearTimeout(bestPreviewTimer);
     dom.bestPreview.classList.remove("hidden");
     bestPreviewTimer = setTimeout(() => dom.bestPreview.classList.add("hidden"), 2200);
@@ -371,11 +414,24 @@ function dragonImage(reachedLevel) {
 
 function updatePersonalBest(reachedLevel) {
     const key = `wordmatch.best.${lang}`;
-    if (reachedLevel > Number(localStorage.getItem(key) || 0)) {
-        localStorage.setItem(key, reachedLevel);
+    const record = readPersonalBest(lang);
+    if (!record || reachedLevel > record.level) {
+        localStorage.setItem(key, JSON.stringify({
+            level: reachedLevel,
+            expiresAt: Date.now() + PERSONAL_BEST_DURATION
+        }));
         showPersonalBest();
     }
 }
+
+window.addEventListener("storage", event => {
+    if (event.storageArea === localStorage && (event.key === `wordmatch.best.${lang}` || event.key === null)) {
+        showPersonalBest();
+    }
+});
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) showPersonalBest();
+});
 
 /* ---------- GAME STATE ---------- */
 let words = [];
