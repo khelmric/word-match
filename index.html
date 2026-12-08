@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WordMatch</title>
     <link rel="icon" type="image/x-icon" href="static/img/favicon.png">
-    <link rel="stylesheet" href="static/style.css?v=18">
+    <link rel="stylesheet" href="static/style.css?v=19">
 </head>
 <body>
 
@@ -29,8 +29,6 @@
         </div>
     </div>
 
-    <a id="shareUrlBtn" class="topMenuButton" title=""
-       onclick="navigator.clipboard.writeText(window.location.href)">📋</a>
     <button id="themeToggle" class="topMenuButton" type="button" aria-pressed="false">🌙</button>
 </div>
 
@@ -76,32 +74,44 @@
     <div id="settingsTitle" class="popup-header"></div>
     <div class="popup-body">
         <form id="settingsForm">
-            <label id="lblSyllables"></label>
-            <select id="syllables" name="syllables">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="100" selected>5+</option>
-            </select>
+            <div id="settingsOptions">
+                <label id="lblSyllables"></label>
+                <select id="syllables" name="syllables">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="100" selected>5+</option>
+                </select>
+
+                <br><br>
+                <label id="lblInclude"></label><br>
+                <select id="includeChar1" name="includeChar1" class="include-char-dropdown"></select>
+                <select id="includeChar2" name="includeChar2" class="include-char-dropdown"></select>
+                <select id="includeChar3" name="includeChar3" class="include-char-dropdown"></select>
+
+                <br><br>
+                <label id="lblExclude"></label>
+                <div id="excludeCharsContainer"></div>
+
+                <br><br>
+                <label id="lblTimer"></label>
+                <input id="counter" name="counter" type="number" value="15" min="5" max="99"> s
+            </div>
 
             <br><br>
-            <label id="lblInclude"></label><br>
-            <select id="includeChar1" name="includeChar1" class="include-char-dropdown"></select>
-            <select id="includeChar2" name="includeChar2" class="include-char-dropdown"></select>
-            <select id="includeChar3" name="includeChar3" class="include-char-dropdown"></select>
-
-            <br><br>
-            <label id="lblExclude"></label>
-            <div id="excludeCharsContainer"></div>
-
-            <br><br>
-            <label id="lblTimer"></label>
-            <input id="counter" name="counter" type="number" value="15" min="5" max="99"> s
-
-            <br><br>
-            <button id="btnOk" class="bigButton" type="button" onclick="submitSettings()"></button>
+            <label id="lblShareUrl" for="shareUrl"></label>
+            <div class="shareRow">
+                <input id="shareUrl" type="text" readonly>
+                <button id="shareUrlBtn" type="button" aria-describedby="shareHint">📋</button>
+                <span id="shareHint"></span>
+            </div>
+            <div id="copyStatus" role="status" aria-live="polite"></div>
+            <div class="settingsActions">
+                <button id="btnOk" class="bigButton" type="button" onclick="submitSettings()"></button>
+                <button id="btnCancel" class="bigButton" type="button"></button>
+            </div>
         </form>
         <a id="donateLink" href="https://revolut.me/helmrichk"></a>
     </div>
@@ -143,12 +153,17 @@ const settingsState = {
 /* ---------- LANGUAGE DATA ---------- */
 const BASE_SYMBOLS = {
     subtitle: "",
-    settings: "",
+    settings: "Settings",
     syllables: "",
     include: "",
     exclude: "",
     timer: "",
     ok: "OK",
+    cancel: "Cancel",
+    shareUrl: "Share link:",
+    copyLink: "Copy link",
+    copied: "Link copied!",
+    copyError: "Could not copy. Select and copy the link manually.",
     start: "Start",
     playAgain: "Play again",
     stop: "Stop",
@@ -172,6 +187,11 @@ const i18n = {
         exclude: "Kizárandó betűk:",
         timer: "Visszaszámláló:",
         ok: "OK",
+        cancel: "Mégse",
+        shareUrl: "Megosztható link:",
+        copyLink: "Link másolása",
+        copied: "Link másolva!",
+        copyError: "A másolás nem sikerült. Jelöld ki és másold a linket.",
         start: "Start",
         playAgain: "Új játék",
         stop: "Stop",
@@ -193,6 +213,11 @@ const i18n = {
         exclude: "Excluded letters:",
         timer: "Countdown:",
         ok: "OK",
+        cancel: "Cancel",
+        shareUrl: "Share link:",
+        copyLink: "Copy link",
+        copied: "Link copied!",
+        copyError: "Could not copy. Select and copy the link manually.",
         start: "Start",
         playAgain: "Play again",
         stop: "Stop",
@@ -214,6 +239,11 @@ const i18n = {
         exclude: "Ausgeschlossene Buchstaben:",
         timer: "Countdown:",
         ok: "OK",
+        cancel: "Abbrechen",
+        shareUrl: "Link zum Teilen:",
+        copyLink: "Link kopieren",
+        copied: "Link kopiert!",
+        copyError: "Kopieren fehlgeschlagen. Markiere und kopiere den Link manuell.",
         start: "Start",
         playAgain: "Nochmal spielen",
         stop: "Stop",
@@ -237,6 +267,11 @@ const dom = {
     openSettingsBtn: document.getElementById("openSettingsBtn"),
     langBtn: document.getElementById("langBtn"),
     shareUrlBtn: document.getElementById("shareUrlBtn"),
+    shareUrl: document.getElementById("shareUrl"),
+    shareHint: document.getElementById("shareHint"),
+    copyStatus: document.getElementById("copyStatus"),
+    settingsForm: document.getElementById("settingsForm"),
+    settingsOptions: document.getElementById("settingsOptions"),
     openingItems: document.getElementById("openingItems"),
     visitCounter: document.getElementById("visitCounter"),
     personalBest: document.getElementById("personalBest"),
@@ -291,6 +326,11 @@ function applyLang() {
     lblExclude.textContent = t.exclude;
     lblTimer.textContent = t.timer;
     btnOk.textContent = t.ok;
+    btnCancel.textContent = t.cancel;
+    lblShareUrl.textContent = t.shareUrl;
+    dom.shareHint.textContent = t.copyLink;
+    dom.shareUrlBtn.title = t.copyLink;
+    dom.shareUrlBtn.setAttribute("aria-label", t.copyLink);
     startButton.textContent = t.start;
     stopButton.textContent = t.stop;
     dom.level.textContent = t.level(level);
@@ -505,11 +545,11 @@ loadFile(lang).then(() => {
 /* ---------- GAME LOGIC ---------- */
 function toggleItems(hide){
     if (hide === true ) {
-        ["start","gameTitle","openingItems","openSettingsBtn","langBtn","shareUrlBtn","visitCounter"].forEach(k=>dom[k].classList.add("hidden"));
+        ["start","gameTitle","openingItems","openSettingsBtn","langBtn","visitCounter"].forEach(k=>dom[k].classList.add("hidden"));
         ["stop"].forEach(k=>dom[k].classList.remove("hidden"));
         ["status","countdown","game"].forEach(id=>document.getElementById(id).classList.remove("hidden"));
     } else {
-        ["start","gameTitle","openingItems","openSettingsBtn","langBtn","shareUrlBtn","visitCounter"].forEach(k=>dom[k].classList.remove("hidden"));
+        ["start","gameTitle","openingItems","openSettingsBtn","langBtn","visitCounter"].forEach(k=>dom[k].classList.remove("hidden"));
         ["stop"].forEach(k=>dom[k].classList.add("hidden"));
         ["status","countdown","game"].forEach(id=>document.getElementById(id).classList.add("hidden"));
         toggleSettings();
@@ -712,15 +752,48 @@ function getInitialLang() {
 
 /* ---------- SETTINGS ---------- */
 document.getElementById("openSettingsBtn").onclick = () => {
-    const isOpen = dom.settingsPopup.classList.toggle("active");
-    // hide Start when settings is open
-    dom.start.classList.toggle("hidden", isOpen);
+    if (dom.settingsPopup.classList.contains("active")) {
+        cancelSettings();
+    } else {
+        updateShareUrl();
+        dom.settingsPopup.classList.add("active");
+        dom.start.classList.add("hidden");
+    }
 };
-function submitSettings(){
-    const p = new URLSearchParams(new FormData(settingsForm));
-    p.set("lang", lang);   // keep language
-    location.href = `${location.pathname}?${p}`;
+function settingsUrl() {
+    const params = new URLSearchParams(new FormData(dom.settingsForm));
+    params.set("lang", lang);
+    const url = new URL(location.pathname, location.href);
+    url.search = params.toString();
+    return url.href;
 }
+function updateShareUrl() {
+    dom.shareUrl.value = settingsUrl();
+    dom.copyStatus.textContent = "";
+}
+dom.settingsForm.addEventListener("input", updateShareUrl);
+dom.settingsForm.addEventListener("change", updateShareUrl);
+dom.shareUrlBtn.onclick = async () => {
+    try {
+        if (!navigator.clipboard) throw new Error("Clipboard API unavailable");
+        await navigator.clipboard.writeText(dom.shareUrl.value);
+        dom.copyStatus.textContent = i18n[lang].copied;
+    } catch (error) {
+        console.error("Could not copy the share link:", error);
+        dom.copyStatus.textContent = i18n[lang].copyError;
+        dom.shareUrl.focus();
+        dom.shareUrl.select();
+    }
+};
+function cancelSettings() {
+    resetSettingsUI();
+    applySettingsFromUrl();
+    dom.copyStatus.textContent = "";
+    dom.settingsPopup.classList.remove("active");
+    dom.start.classList.remove("hidden");
+}
+document.getElementById("btnCancel").onclick = cancelSettings;
+function submitSettings(){ location.href = settingsUrl(); }
 function resetSettings(){ location.href=location.pathname; }
 function goHome(){
     clearInterval(roundTimer);
@@ -782,11 +855,7 @@ function resetSettingsUI() {
 
 /* ---------- TOGGLE SETTINGS ---------- */
 function toggleSettings() {
-    if (lang === "symbols" || lang === "nature") { 
-        document.getElementById("openSettingsBtn").classList.add("hidden");
-    } else {
-        document.getElementById("openSettingsBtn").classList.remove("hidden");
-    }
+    dom.settingsOptions.classList.toggle("hidden", lang === "symbols" || lang === "nature");
 }
 
 /* ---------- EVENTS ---------- */

@@ -100,6 +100,7 @@ WordMatch is a static web application requiring no backend or build process.
   - Required letters to include in words.
   - Letters to exclude from words.
   - Countdown timer duration (5 to 99 seconds).
+  - Use **OK** to apply changes or **Cancel** to discard them.
 
 - **Language Selection:**  
   Use the flag icon dropdown in the top-left menu to switch between supported languages:
@@ -110,7 +111,7 @@ WordMatch is a static web application requiring no backend or build process.
   - Nature emojis
 
 - **Sharing:**  
-  Click the clipboard icon 📋 to copy the current game URL to the clipboard for sharing.
+  In Settings, copy the preview link with 📋 to share the selected language and settings. The preview updates as settings change.
 
 - **Appearance:** Use the moon/sun button in the top-left menu to switch between light and dark mode. The choice is saved in the browser.
 

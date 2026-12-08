@@ -439,6 +439,7 @@ body.dark #titleText2 {
     border: 1px solid #ccc;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
+    width: 600px;
     max-width: calc(100vw - 20px);
     max-height: calc(100vh - 20px);
     overflow-y: auto;
@@ -452,6 +453,56 @@ body.dark #titleText2 {
 }
 .popup-body {
     margin-bottom: 20px;
+}
+.shareRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+#shareUrl {
+    box-sizing: border-box;
+    min-width: 0;
+    flex: 1;
+    padding: 6px;
+}
+#shareUrlBtn {
+    cursor: pointer;
+    font-size: 1.2em;
+}
+#shareHint {
+    flex: 0 1 8em;
+    font-size: 0.85em;
+}
+#copyStatus {
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+.settingsActions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+.settingsActions button {
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+}
+#btnOk {
+    background: #267739;
+    color: white;
+}
+#btnOk:hover,
+#btnOk:focus-visible {
+    background: #1d5e2c;
+}
+#btnCancel {
+    background: #e5e9ec;
+    color: #28384a;
+}
+#btnCancel:hover,
+#btnCancel:focus-visible {
+    background: #cdd6dc;
 }
 #donateLink {
     display: inline-block;
