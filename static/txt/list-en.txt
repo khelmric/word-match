@@ -550,7 +550,6 @@ Apple
 action
 After
 screen
-war
 processing
 employees
 included
@@ -594,7 +593,6 @@ required
 hardware
 private
 allows
-killed
 international
 known
 things
@@ -669,7 +667,6 @@ amount
 final
 sale
 University
-drug
 machines
 North
 budget
@@ -783,7 +780,6 @@ approach
 output
 offering
 staff
-death
 described
 word
 women
@@ -800,7 +796,6 @@ Reagan
 men
 role
 technical
-died
 seven
 image
 course
@@ -1206,7 +1201,6 @@ faster
 section
 Network
 popular
-attack
 seeking
 subject
 met
@@ -1255,7 +1249,6 @@ deficit
 resolution
 success
 expensive
-weapons
 appear
 white
 activities
@@ -1554,7 +1547,6 @@ secretary
 throughout
 nations
 believes
-War
 remote
 Plus
 banking
@@ -1676,7 +1668,6 @@ enter
 waste
 F
 Kuwait
-drugs
 living
 cells
 fine
@@ -1744,7 +1735,6 @@ speech
 he's
 directors
 capability
-dead
 Hong
 formed
 commission
@@ -1974,7 +1964,6 @@ spring
 ruled
 changing
 blood
-violence
 certainly
 becomes
 substantial
@@ -2009,7 +1998,6 @@ Johnson
 picture
 immediate
 characters
-killing
 challenge
 theory
 arrived
@@ -2298,7 +2286,6 @@ partners
 fraud
 River
 preferred
-attacks
 Today
 career
 headed
@@ -2333,7 +2320,6 @@ attractive
 provisions
 door
 daughter
-murder
 programmers
 managed
 therefore
@@ -2379,7 +2365,6 @@ discovered
 agreements
 agent
 detailed
-wounded
 authors
 enhanced
 Graphics
@@ -2785,7 +2770,6 @@ sample
 mine
 neither
 Guard
-bomb
 India
 Do
 representatives
@@ -2810,7 +2794,6 @@ compression
 serving
 caught
 exist
-cocaine
 worse
 resistance
 Hewlett-Packard
@@ -2964,7 +2947,6 @@ reasonable
 locations
 association
 chemicals
-Saddam
 connect
 Microsystems
 specified
@@ -2985,16 +2967,13 @@ grand
 aboard
 benchmark
 proper
-shooting
 indicates
 description
-Lynch
 availability
 voting
 pieces
 rapid
 upper
-abortion
 concentration
 connections
 consumption
@@ -3015,7 +2994,6 @@ density
 ownership
 bigger
 wage
-deaths
 portfolio
 organized
 guide
@@ -3099,11 +3077,9 @@ matters
 airlines
 microprocessor
 evaluated
-die
 stands
 acres
 Oil
-hostages
 OSI
 attributed
 closer
@@ -3236,7 +3212,6 @@ Savings
 custom
 premium
 alliance
-execution
 secondary
 surplus
 intends
@@ -3297,12 +3272,10 @@ saved
 tied
 band
 jump
-kill
 ethnic
 Mail
 deposits
 wheat
-explosion
 simulation
 firm's
 replacement
@@ -3350,7 +3323,6 @@ attended
 Food
 priority
 sheet
-gun
 shut
 assessment
 negotiating
@@ -3456,7 +3428,6 @@ causing
 Five
 underlying
 demanding
-attacked
 declines
 nomination
 Toronto
@@ -3585,7 +3556,6 @@ complicated
 reductions
 excess
 PLO
-Drug
 prisoners
 viewed
 missile
@@ -3840,7 +3810,6 @@ hundred
 Mayor
 Hussein
 Seattle
-sex
 Sony
 ordinary
 Project
@@ -3864,7 +3833,6 @@ readers
 Contras
 thrift
 Grand
-abuse
 MHz
 Barry
 limitations
@@ -3904,7 +3872,6 @@ bed
 fled
 Budget
 finds
-assault
 Personal
 perfect
 president's
@@ -3982,7 +3949,6 @@ Therefore
 scores
 emerged
 Gas
-executed
 blame
 laid
 EISA
@@ -4033,7 +3999,6 @@ combat
 raw
 Goldman
 accounted
-alcohol
 acceptance
 FCC
 remarks
@@ -4247,7 +4212,6 @@ two-year
 summary
 comfortable
 linear
-tobacco
 conspiracy
 modify
 compact
@@ -4282,7 +4246,6 @@ contractors
 context
 Results
 Liberation
-wine
 dominated
 opponents
 user's
@@ -4350,7 +4313,6 @@ program's
 superior
 troy
 everybody
-beer
 concentrate
 sister
 departure
@@ -4397,7 +4359,6 @@ Blue
 Turbo
 forth
 party's
-sexual
 republics
 sugar
 Indiana
@@ -4559,7 +4520,6 @@ particle
 formally
 DBMS
 performs
-guns
 Lord
 visual
 Pro
@@ -4635,7 +4595,6 @@ Walter
 specialists
 Wednesday's
 mines
-violent
 doors
 Pascal
 witness
@@ -4837,7 +4796,6 @@ Laboratory
 forest
 economies
 actor
-Dick
 Can
 Former
 loop
@@ -4885,13 +4843,11 @@ acted
 Fremont
 386SX
 York's
-smoking
 fourth-quarter
 promotion
 Alto
 generates
 cautious
-hostage
 boys
 aerospace
 Suite
@@ -5042,7 +4998,6 @@ API
 surprising
 Dealers
 coupled
-bombing
 salaries
 defeated
 pays
@@ -5158,7 +5113,6 @@ unlimited
 Orleans
 acquiring
 firing
-drinking
 vessels
 arrests
 lands
@@ -5479,7 +5433,6 @@ Kentucky
 Old
 shots
 velocity
-weapon
 ill
 Right
 artist
@@ -5527,7 +5480,6 @@ nervous
 frozen
 Ada
 Vegas
-terrorist
 concentrated
 disputes
 Elizabeth
@@ -5627,7 +5579,6 @@ cool
 notion
 resolutions
 march
-bombs
 affecting
 discussing
 outlets
@@ -6012,7 +5963,6 @@ Lambert
 Regulatory
 Allied
 IEEE
-suicide
 Cheney
 weaker
 legislature
@@ -6051,7 +6001,6 @@ she's
 SCO
 clubs
 testify
-killings
 fits
 Similarly
 counties
@@ -6178,7 +6127,6 @@ AIX
 convince
 impression
 sentences
-terrorism
 qualify
 repository
 trains
@@ -6202,7 +6150,6 @@ Stone
 Cambodia
 Pat
 forthcoming
-riot
 inevitable
 re-election
 precisely
@@ -6305,7 +6252,6 @@ birds
 Rogers
 Graham
 Columbus
-cigarette
 upgrading
 ash
 fed
@@ -6431,7 +6377,6 @@ supervisor
 Nixon
 stops
 megabytes
-theft
 slated
 collective
 Ken
@@ -6460,7 +6405,6 @@ Eric
 Kidder
 pursuing
 rallied
-Nazi
 guest
 3.5-inch
 Regional
@@ -6521,7 +6465,6 @@ add-in
 VM
 Enterprises
 transformation
-traffickers
 copying
 reserved
 bonus
@@ -6606,7 +6549,6 @@ Interactive
 Wells
 deployed
 intensive
-wound
 provincial
 unusually
 EIS
@@ -6673,7 +6615,6 @@ Wyoming
 dioxide
 You're
 DDE
-shoot
 perceived
 beaten
 Telegraph
@@ -6740,7 +6681,6 @@ influenced
 threshold
 fatal
 supercomputer
-wars
 solely
 highlight
 right-wing
@@ -6871,7 +6811,6 @@ Ore
 we'd
 Beverly
 converts
-bullet
 integrators
 tap
 eggs
@@ -6926,7 +6865,6 @@ TSR
 Olympics
 newer
 precision
-trafficking
 Ryan
 Tenn
 Music
@@ -7147,13 +7085,11 @@ donated
 Construction
 Award
 sponsor
-apartheid
 Let
 answering
 Nissan
 incurred
 freely
-cigarettes
 trusts
 SNMP
 reception
@@ -7197,7 +7133,6 @@ justified
 wore
 Paper
 marched
-abortions
 three-day
 automate
 Higgins
@@ -7207,7 +7142,6 @@ lately
 contrary
 defect
 champion
-kidnapped
 loved
 Prosecutors
 Duke
@@ -7218,7 +7152,6 @@ Roh
 Ali
 Funeral
 opponent
-rape
 flames
 arriving
 adverse
@@ -7311,7 +7244,6 @@ preview
 bolster
 Victor
 occurring
-dying
 coupon
 rejection
 tutorial
@@ -7381,7 +7313,6 @@ participated
 electrons
 telephones
 babies
-killer
 beams
 affordable
 sank
@@ -7409,7 +7340,6 @@ selective
 SX
 provinces
 grid
-explosives
 apparel
 Bankruptcy
 Centers
@@ -7433,14 +7363,12 @@ blind
 lucky
 faxes
 ACM
-robbery
 ally
 versus
 retreat
 swing
 Ward
 transit
-marijuana
 logging
 autumn
 daughters
@@ -7467,7 +7395,6 @@ unauthorized
 unspecified
 Sacramento
 Pete
-abuses
 spaces
 Print
 symbolic
@@ -7570,7 +7497,6 @@ cloud
 forever
 windowing
 long-range
-assassination
 cement
 Islands
 suffers
@@ -7593,7 +7519,6 @@ Peru
 Ben
 Bernard
 positioned
-explosive
 GTE
 Mitterrand
 exceptions
@@ -7670,7 +7595,6 @@ appointments
 Desert
 concludes
 decree
-bloody
 cautioned
 client-server
 mothers
@@ -7686,7 +7610,6 @@ reacted
 elementary
 Games
 dissident
-artillery
 clearing
 shareware
 mess
@@ -7713,7 +7636,6 @@ Facility
 Jane
 credited
 palace
-hate
 bidders
 fiber-optic
 irradiated
@@ -7741,7 +7663,6 @@ lighting
 crushed
 trustee
 freight
-terrorists
 distributing
 harsh
 enthusiastic
@@ -7776,13 +7697,10 @@ Engineers
 Vendors
 somehow
 bureaucracy
-slain
 stems
 rings
 Survey
-slaying
 crowds
-militants
 nuclei
 Venezuela
 Neil
@@ -7806,7 +7724,6 @@ lady
 board's
 protective
 Bakker
-wounds
 prohibited
 celebrated
 Europeans
@@ -7909,7 +7826,6 @@ fueled
 jurisdiction
 Deutsche
 equals
-attacking
 troop
 bunch
 80s
@@ -8064,7 +7980,6 @@ LaserWriter
 debris
 oxidation
 analyzing
-riots
 anxious
 nose
 prompting
@@ -8127,7 +8042,6 @@ Aircraft
 90s
 trick
 Saatchi
-ammunition
 Ms
 Robin
 durable
@@ -8254,7 +8168,6 @@ UN
 powder
 depression
 OCR
-Hezbollah
 growers
 decent
 unemployed
@@ -8280,7 +8193,6 @@ relate
 Cuomo
 incompatible
 denounced
-hell
 hourly
 retiring
 Kent
@@ -8295,7 +8207,6 @@ Mideast
 architectural
 unavailable
 spectroscopy
-gunmen
 speaks
 census
 chronic
@@ -8332,7 +8243,6 @@ hung
 Hanson
 keen
 BBS
-deadly
 Eastern's
 backups
 nevertheless
@@ -8355,7 +8265,6 @@ exploring
 disagree
 Altos
 joke
-liquor
 enters
 explicitly
 Eugene
@@ -8371,7 +8280,6 @@ ailing
 shrink
 Doctors
 rendering
-militia
 convictions
 grains
 literally
@@ -8416,7 +8324,6 @@ refining
 Consider
 Cycle
 intervals
-bullets
 continental
 executable
 celebrate
@@ -8616,7 +8523,6 @@ NYSE
 Courier
 hydraulic
 Prague
-dictator
 regain
 Woods
 presently
@@ -8762,7 +8668,6 @@ retaliation
 reset
 Consulting
 NY
-bomber
 seminar
 erupted
 acquitted
@@ -8908,7 +8813,6 @@ exhaust
 geared
 excitation
 pregnancy
-kidnapping
 Game
 Proposed
 contingent
@@ -8921,7 +8825,6 @@ complexes
 RIP
 elite
 Bar
-rifles
 armored
 non-profit
 Plaza
@@ -8945,7 +8848,6 @@ integrates
 butter
 executing
 DECstation
-extremists
 Freeman
 clouds
 Heritage
@@ -8982,7 +8884,6 @@ compelling
 granting
 observe
 Shares
-warfare
 mainland
 passwords
 ISO
@@ -9040,7 +8941,6 @@ protesting
 adjusting
 bench
 atmospheric
-Wars
 stepping
 diversity
 amnesty
@@ -9128,7 +9028,6 @@ interval
 Liberty
 borrowings
 portables
-murders
 Netware
 teeth
 Watkins
@@ -9157,7 +9056,6 @@ IPX
 crashes
 Simple
 Smart
-gunfire
 interact
 Borland's
 faulty
@@ -9401,7 +9299,6 @@ Less
 arrives
 Sununu
 Teamsters
-rifle
 signatures
 Street's
 prosperity
@@ -9409,7 +9306,6 @@ Benjamin
 Morton
 societies
 Dodge
-gunman
 appliances
 flaws
 vigorously
@@ -9550,7 +9446,6 @@ invoices
 rulings
 Individual
 investigator
-explosions
 characterization
 min
 suburbs
@@ -9583,7 +9478,6 @@ Snow
 restoring
 Morrison
 Format
-heroin
 merchants
 burial
 Children's
@@ -9670,7 +9564,6 @@ Seagate
 Canal
 migrate
 diffraction
-sexually
 dialing
 optimize
 pet
@@ -9765,7 +9658,6 @@ rod
 inappropriate
 proliferation
 Actually
-wines
 Northrop
 restrictive
 examines
@@ -9837,7 +9729,6 @@ poses
 technician
 depositors
 Andy
-bombings
 unfortunate
 TOPS
 Chuck
@@ -9955,9 +9846,7 @@ Myers
 reconsider
 withdrawing
 makeup
-Stalin
 last-minute
-smuggling
 conditioning
 Generally
 Screen

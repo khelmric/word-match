@@ -1238,7 +1238,6 @@ egy-egy
 enyéim
 fognak
 toll
-gyász
 hallgatva
 gyűrnünk
 valahogyan
@@ -1577,7 +1576,6 @@ megyek
 virágos
 kikapcsol
 épült
-halott
 készül
 tóba
 mondd
@@ -2397,7 +2395,6 @@ amerre
 közötti
 hallott
 fájdalmad
-dohányozni
 pénz
 félelem
 megérkezett
@@ -2934,7 +2931,6 @@ ugrálva
 áskálódókat
 tekintve
 karácsonyi
-háború
 mered
 lantot
 sétált
@@ -3349,7 +3345,6 @@ vígság
 esőben
 palival
 belőled
-meztelenül
 önmaga
 had
 olvasunk
@@ -3749,7 +3744,6 @@ helyzet
 hálából
 csalódott
 fű
-temetőben
 sűrűn
 kezdeni
 hallja
@@ -3890,7 +3884,6 @@ strandolók
 nyolckor
 uram
 titokzatos
-agyon
 székely
 sivár
 híján
@@ -3994,7 +3987,6 @@ koronája
 lovat
 előnyük
 németül
-meghalt
 várakozva
 bevásárolni
 kitartó
@@ -4360,7 +4352,6 @@ mögém
 bejáratánál
 elképzelt
 étel
-gyászos
 mér
 emilyen
 akárhová
@@ -4391,7 +4382,6 @@ faj
 féltett
 csíkos
 nyávogó
-harcaiban
 fecske
 olvasottak
 nyolcadikos
@@ -4627,7 +4617,6 @@ partjára
 kifejezni
 mindenhová
 smaragdzöld
-fasiszta
 jártam
 szilva
 lelkem
@@ -4855,7 +4844,6 @@ elfogadását
 ekképp
 ötöl
 fának
-néger
 rémülten
 felmásznak
 fürgén
@@ -5015,7 +5003,6 @@ zavar
 olvasok
 meglepve
 nyaraló
-lő
 elsők
 irigy
 olvashatatlan
@@ -5778,7 +5765,6 @@ rajzik
 kérdezünk
 növényzet
 szaladgál
-lövése
 választott
 lakatlan
 kereste
@@ -5928,7 +5914,6 @@ test
 nagyok
 ragadozók
 többségénél
-vérző
 focizó
 történhetett
 székre
@@ -5962,7 +5947,6 @@ feledni
 aszály
 hasogatta
 oroszlánokat
-részeg
 szakaszán
 ugyanakkora
 rendelkező
@@ -6116,7 +6100,6 @@ alattuk
 bálna
 gyakorlás
 hangját
-felpofozza
 tették
 kérge
 szóltam
@@ -6368,7 +6351,6 @@ kulturális
 hetet
 vettek
 önnél
-halni
 fénye
 kicsik
 fogadott
@@ -6449,7 +6431,6 @@ keltett
 irántad
 trónra
 megközelíthető
-meghalni
 nők
 megjelenő
 mulatság
@@ -6470,7 +6451,6 @@ háztető
 kuka
 semmiség
 tevékenység
-dugás
 remeg
 nyomozó
 tolta
@@ -6593,7 +6573,6 @@ feledve
 biblia
 csata
 ruhás
-csöcs
 elkezd
 születésnapjára
 hozva
@@ -6765,7 +6744,6 @@ spániel
 aratni
 szüleivel
 csalódás
-meztelen
 csigabiga
 másutt
 fussatok
@@ -6946,7 +6924,6 @@ teremtés
 foglalkozik
 felkészült
 nevelő
-meghal
 Feri
 összefügg
 éjjeli
@@ -7122,7 +7099,6 @@ jövőnek
 virradóra
 bonni
 hazudni
-fegyveres
 akként
 növekszik
 hívő
@@ -7150,7 +7126,6 @@ bőr
 büszkék
 dombság
 tudnia
-fasizmus
 gondolod
 ugorva
 helyeken
@@ -7205,7 +7180,6 @@ igénybe
 csigák
 cserebogár
 vereség
-ribanc
 időknek
 láthatunk
 sétáltak
@@ -7302,7 +7276,6 @@ uzsgyi
 csapatnak
 égve
 messzeségbe
-megfenyegette
 jármű
 házaink
 beszélgettek
@@ -7427,11 +7400,9 @@ rendjének
 véle
 nyitni
 felelősök
-világháború
 mosdás
 hoznunk
 robogó
-tőrök
 rovarok
 íze
 izgalom
@@ -7512,7 +7483,6 @@ nevek
 általánosan
 macskák
 bogáncs
-szopás
 szemed
 horgászni
 káposzta
@@ -7580,7 +7550,6 @@ szépségét
 májusi
 várban
 játsszunk
-lövés
 nevetséges
 elárulta
 tál
@@ -7689,7 +7658,6 @@ körülnézett
 vetni
 kékre
 évet
-támadáskor
 szempontból
 zamatos
 keletre
@@ -7769,7 +7737,6 @@ megtisztított
 bizonyítvány
 összegyűjtött
 balesetek
-részegen
 tagadószó
 kincse
 közlekedni
@@ -7787,7 +7754,6 @@ simogatni
 vendégeket
 viselkedik
 ugató
-harcolni
 neveletlen
 dobok
 síp
@@ -7857,7 +7823,6 @@ szerszámokkal
 hangzik
 utánatok
 súly
-sperma
 percek
 szobát
 szennyes
@@ -8174,7 +8139,6 @@ dideregve
 halkuló
 szánakozva
 meccsre
-harcoltak
 körülöttem
 hatású
 keresnetek
@@ -8217,7 +8181,6 @@ felemás
 viseletben
 napsugár
 felírt
-mindhalálig
 égre
 várunk
 testvérek
@@ -8231,7 +8194,6 @@ lehető
 kincsét
 alakulhatott
 menekülve
-harc
 adjon
 nyújtó
 kétes
@@ -8436,7 +8398,6 @@ jelenlegi
 sárgarigó
 felkelni
 félős
-halálosan
 fejében
 ugyanígy
 történő
@@ -8808,7 +8769,6 @@ katolikus
 nézelődő
 kizöldül
 énekelnek
-szabadságharc
 valamitől
 ügyelve
 dalol
@@ -8825,7 +8785,6 @@ ilyennek
 folyóparton
 nézelődik
 szerelmi
-tőr
 megelőző
 akarná
 találmány
@@ -8846,7 +8805,6 @@ számukra
 megfogalmazott
 futtat
 kapva
-lőtt
 olvassátok
 tanárnak
 behunyt
@@ -8856,7 +8814,6 @@ terelő
 ülnöm
 bélelt
 mindazonáltal
-karddal
 völgyekben
 fennmaradt
 ápolt
@@ -9069,7 +9026,6 @@ söprögető
 motor
 szomorkodni
 futkos
-kard
 látnék
 ugyanide
 körülvett
@@ -9098,7 +9054,6 @@ szempillantás
 amelyeknek
 mászó
 félelmet
-támadás
 heten
 melegíteni
 jöjj
@@ -9173,7 +9128,6 @@ mindenség
 mesék
 villámló
 elszíntelenedett
-véres
 csillogott
 csüggedten
 köröz
@@ -9492,7 +9446,6 @@ rendezték
 cserélni
 beléd
 kertnek
-ostrom
 napfényben
 disznó
 felmérés
@@ -9688,7 +9641,6 @@ gyümölcsöket
 rakás
 nemegyszer
 távolságra
-harcolt
 hazudik
 álla
 finomat
@@ -9752,7 +9704,6 @@ bolondos
 választani
 hazaérkezett
 viszály
-ágyú
 ingerült
 csorgó
 nemde
@@ -9888,7 +9839,6 @@ fillér
 anyádat
 Bécs
 sárgán
-eltemetve
 hozzák
 hiányában
 felépített

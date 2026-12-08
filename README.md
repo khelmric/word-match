@@ -142,6 +142,7 @@ Settings include:
 
 - The entire game logic and UI are contained in `index.html` for simplicity.
 - Word lists are plain text files in `static/txt/` and can be updated or extended.
+- Review new words for child suitability before adding them; the existing lists have been reviewed, but suitability is subjective and omissions may remain.
 - Language support is managed via the `i18n` object in the embedded script.
 - Styling is responsive and uses CSS animations for UI feedback.
 - The project uses modern JavaScript features and requires a modern browser.

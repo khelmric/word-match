@@ -486,7 +486,7 @@ function rebuildCharFilters() {
 
 /* ---------- FILE LOAD ---------- */
 async function loadFile(lang){
-    const res = await fetch(`static/txt/list-${lang}.txt`);
+    const res = await fetch(`static/txt/list-${lang}.txt?v=2`);
     if (!res.ok) throw new Error(`Failed to load word list: ${res.status}`);
     const txt = await res.text();
     words = txt.split("\n").map(w=>w.trim()).filter(Boolean);
